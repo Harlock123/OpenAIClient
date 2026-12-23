@@ -4,23 +4,23 @@ using System.Text.Json.Serialization;  // Add this for JsonPropertyName
 
 public class OllamaRequest
 {
-    public string Model { get; set; }
-    public string Prompt { get; set; }
+    public string Model { get; set; } = "";
+    public string Prompt { get; set; } = "";
 }
 
 public class OllamaResponse
 {
     [JsonPropertyName("response")]  // This maps to the lowercase "response" in the JSON
-    public string Response { get; set; }
+    public string Response { get; set; } = "";
 
     [JsonPropertyName("done")]      // This maps to the lowercase "done" in the JSON
     public bool Done { get; set; }
 
     [JsonPropertyName("model")]     // Optional: if you need other fields
-    public string Model { get; set; }
+    public string Model { get; set; } = "";
 
     [JsonPropertyName("created_at")]
-    public string CreatedAt { get; set; }
+    public string CreatedAt { get; set; } = "";
 }
 
 public class OllamaClient
@@ -52,7 +52,7 @@ public class OllamaClient
             response.EnsureSuccessStatusCode();
 
             using var reader = new StreamReader(await response.Content.ReadAsStreamAsync());
-            string line;
+            string? line;
 
             while ((line = await reader.ReadLineAsync()) != null)
             {

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- OpenAIClient's icon: a local model's reply streaming into a speech bubble, line by line, with the cursor
+       still at the end, on the dark panel the AVA apps share. The source of AppIcon.ico, AppIcon.png and
+       AppIcon.icns: run make-icons.sh after changing it. AppIcon-small.svg is the same picture with fewer
+       lines, for 24 px and under. -->
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#24283b"/>
+      <stop offset="1" stop-color="#16161e"/>
+    </linearGradient>
+    <linearGradient id="bubble" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9c4ff"/>
+      <stop offset="1" stop-color="#7aa2f7"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#panel)"/>
+  <rect x="8.5" y="8.5" width="239" height="239" rx="51.5" fill="none" stroke="#7aa2f7" stroke-opacity="0.55" stroke-width="5"/>
+
+  <!-- the speech bubble, its tail at the bottom left -->
+  <path d="M64 44 H192 Q216 44 216 68 V156 Q216 180 192 180 H108 L66 214 L74 180 H64 Q40 180 40 156 V68 Q40 44 64 44 Z" fill="url(#bubble)"/>
+
+  <!-- the story so far: three lines, the last still being written -->
+  <g stroke="#1a1b26" stroke-width="14" stroke-linecap="round">
+    <path d="M70 82 H186"/>
+    <path d="M70 112 H186"/>
+    <path d="M70 142 H128"/>
+  </g>
+  <!-- the cursor where the next words arrive -->
+  <rect x="142" y="128" width="20" height="28" rx="3" fill="#9ece6a"/>
+</svg>
